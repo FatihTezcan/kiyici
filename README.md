@@ -2,6 +2,8 @@
 
 Sıfır Bir dizisi üzerine Türkçe, retro piksel bilgi oyunu. Cengo ve Burak'la mahalleye iniyorsun; cevabın ne kadar nadirse silahları o kadar ağır.
 
+**Oyna: https://fatihtezcan.github.io/kiyici/**
+
 | Cevap | Silah |
 |---|---|
 | Bilindik | Bıçak |
