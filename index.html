@@ -185,8 +185,8 @@ const kaydet=()=>{try{localStorage.setItem('adana01',JSON.stringify(S))}catch{}}
 let AC;
 const uyan=()=>{try{AC??=new(window.AudioContext||webkitAudioContext)();AC.resume()}catch{}if(!S.sessiz&&!caldi&&!fon.error)muzik(true)};
 function bip(f,d=.1,v=.05,tip='square',at=0,to){if(S.sessiz||!AC)return;const t=AC.currentTime+at,o=AC.createOscillator(),g=AC.createGain();o.type=tip;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d)}
-/* Fon müziği: klasörde muzik.mp3 varsa çalar, yoksa oyun müziksizdir. Dosya repoya girmez (.gitignore). */
-const fon=new Audio('muzik.mp3');fon.loop=true;fon.volume=.4;let caldi=false,devam=false;
+/* Fon müziği: klasörde muzik.m4a varsa çalar, yoksa oyun müziksizdir. Dosya repoya girmez (.gitignore). */
+const fon=new Audio('muzik.m4a');fon.loop=true;fon.volume=.4;let caldi=false,devam=false;
 function muzik(ac){if(ac)fon.play().then(()=>{caldi=true}).catch(()=>{});else fon.pause()}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){AC?.suspend();devam=!fon.paused;fon.pause()}else{AC?.resume();if(devam&&!S.sessiz)muzik(true)}});
 function gurultu(d,v,fr){if(S.sessiz||!AC)return;const n=AC.sampleRate*d|0,b=AC.createBuffer(1,n,AC.sampleRate),x=b.getChannelData(0);for(let i=0;i<n;i++)x[i]=(Math.random()*2-1)*(1-i/n)**3;const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=b;f.type='lowpass';f.frequency.value=fr;g.gain.value=v;s.connect(f).connect(g).connect(AC.destination);s.start()}
