@@ -89,7 +89,8 @@ form{display:grid;grid-template-columns:1fr auto;gap:10px}
 @keyframes pat{0%{transform:scale(2.4);opacity:0}}
 #spuan{font:68px/.9 var(--b);color:var(--c)}
 #scevap{font-size:32px;line-height:1.05}
-#sacik{background:rgba(14,6,16,.85);padding:3px 12px}
+#sacik,#snadir{background:rgba(14,6,16,.85);padding:3px 12px}
+#snadir{color:var(--sari)}
 #ileri{margin-top:4px;text-shadow:none}
 /* bitiş */
 #bitis{background:rgba(14,6,16,.86)}
@@ -149,7 +150,7 @@ summary{cursor:pointer;color:var(--mute);font-size:19px;padding:6px 0}
     <div id="sure" aria-hidden="true"><i></i></div>
     <div class="dip"><p id="mesaj" role="status"></p><button class="btn" id="gec">Bilmiyorum, geç</button></div>
   </div>
-  <div id="sonuc" hidden><div id="sad" role="status"></div><div id="spuan"></div><p id="scevap"></p><p id="sacik"></p><button class="btn ana" id="ileri"></button></div>
+  <div id="sonuc" hidden><div id="sad" role="status"></div><div id="spuan"></div><p id="scevap"></p><p id="snadir"></p><p id="sacik"></p><button class="btn ana" id="ileri"></button></div>
 </section>
 
 <section id="bitis" class="ekran" hidden><div class="rapor">
@@ -389,6 +390,7 @@ function sayac(){$('sure').className=kalan<=5?'az':'';$('sure').firstChild.style
 function vur(o,neden){const p=o?o.p:0;hal='vurus';M.kayit.push({id:M.s.id,n:o?.n,p});if(p){S.inen++;kaydet()}$('soru').hidden=true;$('cevap').blur();par=[];V={i:kademe(p),t:0,o,neden,ol:{},no:M.rk};hud()}
 function ac(){hal='sonuc';const{o,i,neden}=V,s=SILAH[i],A=M.s.A;$('sonuc').style.setProperty('--c',s.c);$('sonuc').hidden=false;
   $('sad').textContent=o?`${s.n}, ${s.yer}!`:s.n;$('spuan').textContent='+'+(o?o.p:0);$('scevap').textContent=o?o.n:neden;
+  const daha=o?A.filter(a=>a.p>o.p).length:0;$('snadir').hidden=!o;$('snadir').textContent=daha?`Bundan daha nadir ${daha} cevap vardı`:'Bundan daha nadiri yoktu!';
   $('sacik').textContent=o?s.d:`En bilinen cevap: ${A[0].n}. En nadiri: ${A.at(-1).n}.`;
   $('ileri').textContent=!M.sinirsiz&&M.i===6?'Sonucu gör ▶':'Sıradaki rakip ▶';$('ileri').focus({preventScroll:true})}
 function ileri(){if(hal!=='sonuc')return;bip(660,.06);if(!M.sinirsiz&&M.i===6)return bitir();M.i++;sor()}
