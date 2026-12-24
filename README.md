@@ -21,6 +21,8 @@ Kurulum yok, `index.html` dosyasını tarayıcıda aç.
 
 Klasöre `muzik.mp3` koyarsan fon müziği yerine o çalar. Bu dosya `.gitignore` içinde, repoya girmez.
 
+Dizi müziği indirilmez; [YouTube'daki videodan](https://www.youtube.com/watch?v=udDc2CjhmYE) (Alfa Beat Production), YouTube'un kendi oynatıcısıyla çalar. Bunun için oyunun bir web adresinden açılması gerekir.
+
 ## Soru eklemek
 
 `sorular.js` içindeki `SORU` listesinin sonuna ekle, sonra kontrol et:
