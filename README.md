@@ -19,9 +19,7 @@ Sıfır Bir dizisi üzerine Türkçe, retro piksel bilgi oyunu. Cengo ve Burak'l
 
 Kurulum yok, `index.html` dosyasını tarayıcıda aç.
 
-Klasöre `muzik.mp3` koyarsan fon müziği yerine o çalar. Bu dosya `.gitignore` içinde, repoya girmez.
-
-Dizi müziği indirilmez; [YouTube'daki videodan](https://www.youtube.com/watch?v=udDc2CjhmYE) (Alfa Beat Production), YouTube'un kendi oynatıcısıyla çalar. Bunun için oyunun bir web adresinden açılması gerekir.
+Klasöre `muzik.mp3` koyarsan fon müziği olarak çalar. Bu dosya `.gitignore` içinde, repoya girmez.
 
 ## Soru eklemek
 
@@ -34,6 +32,6 @@ node kontrol.js
 ## Kaynaklar
 
 - Bilgiler Türkçe Vikipedi'den: [Sıfır Bir](https://tr.wikipedia.org/wiki/S%C4%B1f%C4%B1r_Bir), [Sıfır Bir (film)](https://tr.wikipedia.org/wiki/S%C4%B1f%C4%B1r_Bir_(film)), [Cihangir Ceyhan](https://tr.wikipedia.org/wiki/Cihangir_Ceyhan). Nadirlik puanları tahminidir.
-- Oyun fikri [Doksan](https://github.com/NumanMak/doksan)'dan esinlenildi; kod, çizimler ve fon müziği bu oyun için ayrıca hazırlandı.
+- Oyun fikri [Doksan](https://github.com/NumanMak/doksan)'dan esinlenildi; kod ve çizimler bu oyun için ayrıca hazırlandı.
 
 Hayran yapımıdır, diziyle resmî bağı yoktur. Sahneler kurgudur.
