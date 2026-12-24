@@ -183,12 +183,26 @@ const kaydet=()=>{try{localStorage.setItem('adana01',JSON.stringify(S))}catch{}}
 
 /* ---------- SES ---------- */
 let AC;
-const uyan=()=>{try{AC??=new(window.AudioContext||webkitAudioContext)();AC.resume()}catch{}if(!S.sessiz&&!caldi&&!fon.error)muzik(true)};
+const uyan=()=>{try{AC??=new(window.AudioContext||webkitAudioContext)();AC.resume();muzikBasla()}catch{}if(!S.sessiz&&!caldi&&!fon.error)muzik(true)};
 function bip(f,d=.1,v=.05,tip='square',at=0,to){if(S.sessiz||!AC)return;const t=AC.currentTime+at,o=AC.createOscillator(),g=AC.createGain();o.type=tip;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d)}
-/* Fon müziği: klasörde muzik.m4a varsa çalar, yoksa oyun müziksizdir. Dosya repoya girmez (.gitignore). */
+/* Fon müziği: klasörde muzik.m4a varsa çalar, yoksa aşağıda bu oyun için yazılan müzik çalar. Dosya repoya girmez (.gitignore). */
 const fon=new Audio('muzik.m4a');fon.loop=true;fon.volume=.4;let caldi=false,devam=false;
-function muzik(ac){if(ac)fon.play().then(()=>{caldi=true}).catch(()=>{});else fon.pause()}
+function muzik(ac){if(MG)MG.gain.value=ac?.55:0;if(fon.error)return;if(ac)fon.play().then(()=>{caldi=true}).catch(()=>{});else fon.pause()}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){AC?.suspend();devam=!fon.paused;fon.pause()}else{AC?.resume();if(devam&&!S.sessiz)muzik(true)}});
+let MG=null,adim=0,vakit=0,tis;
+const nota=m=>440*2**((m-69)/12),BAS=[38,38,39,36,38,38,43,39],EZGI=[[],[[8,69],[11,70],[14,69]],[[0,67]],[[4,66],[8,63],[12,62]],[[0,62],[3,66],[6,69],[12,70]],[[0,69],[6,67],[10,66]],[[0,70],[4,72],[8,70],[12,69]],[[0,67],[4,66],[8,63]]];
+function muzikBasla(){if(MG||!AC)return;MG=AC.createGain();MG.gain.value=S.sessiz?0:.55;MG.connect(AC.destination);vakit=AC.currentTime+.1;
+  tis=AC.createBuffer(1,2400,AC.sampleRate);const x=tis.getChannelData(0);for(let i=0;i<2400;i++)x[i]=(Math.random()*2-1)*(1-i/2400)**4;
+  setInterval(muzikSur,90)}
+function tel(f,t,d,v,tip,kes){const o=AC.createOscillator(),g=AC.createGain(),l=AC.createBiquadFilter();o.type=tip;o.frequency.value=f;l.type='lowpass';l.frequency.setValueAtTime(kes,t);l.frequency.exponentialRampToValueAtTime(kes*.3,t+d);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(l).connect(g).connect(MG);o.start(t);o.stop(t+d+.02)}
+function muzikSur(){if(!fon.error||S.sessiz||AC.state!=='running')return;if(vakit<AC.currentTime)vakit=AC.currentTime+.05;const S16=60/86/4;
+  while(vakit<AC.currentTime+.35){const b=(adim>>4)%8,k=adim%16,t=vakit;
+    if([0,3,6,10,14].includes(k))tel(nota(BAS[b]),t,.34,.2,'sawtooth',420);
+    if(k===0){tel(nota(BAS[b]+12),t,2.6,.045,'sawtooth',500);tel(nota(BAS[b]+19),t,2.6,.035,'sawtooth',500)}
+    if(k===0||k===10){const o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(120,t);o.frequency.exponentialRampToValueAtTime(38,t+.16);g.gain.setValueAtTime(.34,t);g.gain.exponentialRampToValueAtTime(.0001,t+.24);o.connect(g).connect(MG);o.start(t);o.stop(t+.26)}
+    if(k%2===0||k===15){const n=AC.createBufferSource(),g=AC.createGain(),h=AC.createBiquadFilter();n.buffer=tis;h.type='highpass';h.frequency.value=k===4||k===12?1200:6500;g.gain.value=k===4||k===12?.2:.05;n.connect(h).connect(g).connect(MG);n.start(t)}
+    for(const[a,m]of EZGI[b])if(a===k){tel(nota(m),t,.6,.085,'square',2200);tel(nota(m),t+S16*3,.4,.025,'square',1200)}
+    adim++;vakit+=S16}}
 function gurultu(d,v,fr){if(S.sessiz||!AC)return;const n=AC.sampleRate*d|0,b=AC.createBuffer(1,n,AC.sampleRate),x=b.getChannelData(0);for(let i=0;i<n;i++)x[i]=(Math.random()*2-1)*(1-i/n)**3;const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=b;f.type='lowpass';f.frequency.value=fr;g.gain.value=v;s.connect(f).connect(g).connect(AC.destination);s.start()}
 
 /* ---------- PİKSEL ÇİZİM ---------- */

@@ -19,7 +19,7 @@ Sıfır Bir dizisi üzerine Türkçe, retro piksel bilgi oyunu. Cengo ve Burak'l
 
 Kurulum yok, `index.html` dosyasını tarayıcıda aç.
 
-Klasöre `muzik.m4a` koyarsan fon müziği olarak çalar. Bu dosya `.gitignore` içinde, repoya girmez.
+Fon müziği bu oyun için yazıldı, tarayıcıda üretilir. Klasöre `muzik.m4a` koyarsan onun yerine o çalar. Bu dosya `.gitignore` içinde, repoya girmez.
 
 ## Soru eklemek
 
